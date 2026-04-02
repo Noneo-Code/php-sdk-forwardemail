@@ -1,0 +1,39 @@
+{
+    "name": "noneo/sdk-forwardemail",
+    "description": "SDK pour l'accès à l'API de Forward Email",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Noneo\\Sdk\\ForwardEmail\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Noneo\\Sdk\\ForwardEmail\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Valentin Goulier",
+            "email": "valentin.goulier@noneo.fr"
+        },
+        {
+            "name": "Noneo",
+            "email": "contact@noneo.fr"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "saloonphp/saloon": "^4",
+        "saloonphp/pagination-plugin": "^2"
+    },
+    "extra": {
+        "audit": {
+            "ignore": ["PKSA-xnj5-w74d-6wmz", "PKSA-rnpm-45mg-w6ht", "PKSA-5szq-gvrg-ttfq"]
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    }
+}

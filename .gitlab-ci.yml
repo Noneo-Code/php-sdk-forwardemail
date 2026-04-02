@@ -1,0 +1,12 @@
+stages:
+  - test
+
+phpunit:
+  stage: test
+  image: php:8.4-cli
+  before_script:
+    - apt-get update && apt-get install -y unzip git
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --no-interaction --no-progress --no-security-blocking
+  script:
+    - vendor/bin/phpunit
