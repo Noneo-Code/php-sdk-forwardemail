@@ -1,0 +1,28 @@
+{
+    "namespace": "Noneo\\Sdk\\ForwardEmail",
+    "facade": "ForwardEmail",
+    "connector": "ForwardEmailConnector",
+    "apiName": "Forward Email",
+    "spec": "forward-email-api.json",
+    "operations": "generator/operations.json",
+    "source": "src",
+    "operationNameSources": ["operationId", "summary"],
+    "pluralizeTags": false,
+    "propertyNaming": "camelCase",
+    "timestampPattern": null,
+    "booleanStringEnums": true,
+    "dtoSchemaSuffix": null,
+    "unwrapDataEnvelope": false,
+    "clearNullableFields": false,
+    "additionalPropertiesDescription": "champs supplémentaires, envoyés tels quels",
+    "schemaNames": {},
+    "pageEnvelope": null,
+    "security": {
+        "schemes": ["ApiKeyAuth", "AliasAuth"],
+        "labels": {
+            "ApiKeyAuth": "clé d'API",
+            "AliasAuth": "identifiants d'alias"
+        }
+    },
+    "excludeOperations": ["GET /v1/ws"]
+}
