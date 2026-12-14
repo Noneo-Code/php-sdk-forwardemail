@@ -1,12 +1,49 @@
 stages:
   - test
 
-phpunit:
-  stage: test
+.php_setup:
   image: php:8.4-cli
   before_script:
     - apt-get update && apt-get install -y unzip git
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-    - composer install --no-interaction --no-progress --no-security-blocking
+    - composer install --no-interaction --no-progress
+
+phpunit:
+  extends: .php_setup
+  stage: test
+  image: $PHP_IMAGE
+  parallel:
+    matrix:
+      - PHP_IMAGE: ["php:8.3-cli", "php:8.4-cli", "php:8.5-cli"]
+        DEPS: ["lowest", "stable"]
+  before_script:
+    - apt-get update && apt-get install -y unzip git
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - if [ "$DEPS" = "lowest" ]; then
+        composer update --no-interaction --no-progress --prefer-lowest --prefer-stable;
+      else
+        composer install --no-interaction --no-progress;
+      fi
   script:
-    - vendor/bin/phpunit
+    - composer test
+
+phpstan:
+  extends: .php_setup
+  stage: test
+  script:
+    - composer stan
+
+cs-fixer:
+  extends: .php_setup
+  stage: test
+  script:
+    - composer cs
+
+# Le code de src/Requests, src/Resource et src/Dto doit être exactement ce que
+# produit noneo/sdk-generator depuis la spec : une retouche manuelle, ou une
+# spec mise à jour sans régénération, fait échouer ce job.
+generated-code:
+  extends: .php_setup
+  stage: test
+  script:
+    - vendor/bin/sdk-generator --check
