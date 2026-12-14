@@ -7,8 +7,8 @@ namespace Noneo\Sdk\ForwardEmail\Support;
 /**
  * Délai d'attente annoncé par une réponse : l'en-tête `Retry-After`, en
  * secondes (`120`) ou en date HTTP (`Wed, 21 Oct 2026 07:28:00 GMT`), et à
- * défaut l'en-tête `X-RateLimit-Reset` que Forward Email joint à chaque
- * réponse.
+ * défaut l'en-tête `X-RateLimit-Reset` que portent les réponses de Forward
+ * Email.
  *
  * @internal
  */

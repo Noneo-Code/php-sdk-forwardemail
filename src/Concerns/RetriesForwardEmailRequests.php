@@ -13,7 +13,7 @@ use Saloon\Http\Response;
 /**
  * Rejeu d'un 429 ou d'un 5xx réellement reçu.
  *
- * Forward Email ne documente pas de quota général, mais joint à chaque réponse
+ * Forward Email ne documente pas de quota général, mais ses réponses portent
  * `X-RateLimit-Limit`, `X-RateLimit-Remaining` et `X-RateLimit-Reset` (fin de
  * la fenêtre, en horodatage Unix) ; certains endpoints ont leur propre plafond
  * (10 téléchargements de journaux par jour). Le SDK ne bride pas son débit a
