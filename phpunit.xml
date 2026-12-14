@@ -5,6 +5,8 @@
          colors="true"
          cacheDirectory=".phpunit.cache">
     <testsuites>
+        <!-- La suite ne touche jamais le réseau : elle doit rester lançable
+             hors ligne, sans clé d'API, en quelques secondes. -->
         <testsuite name="default">
             <directory>tests</directory>
         </testsuite>

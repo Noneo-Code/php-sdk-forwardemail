@@ -1,0 +1,12 @@
+# Ce qui n'a pas à voyager dans l'archive Composer : la spec OpenAPI, les
+# réglages du générateur (noneo/sdk-generator) et l'outillage de
+# développement.
+/tests                    export-ignore
+/generator                export-ignore
+/forward-email-api.json   export-ignore
+/phpunit.xml              export-ignore
+/phpstan.neon             export-ignore
+/.php-cs-fixer.php        export-ignore
+/.gitlab-ci.yml           export-ignore
+/.gitattributes           export-ignore
+/.gitignore               export-ignore
