@@ -4,73 +4,69 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Contacts;
 
-use Noneo\Sdk\ForwardEmail\Dto\Contact\ContactDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class UpdateContact extends Request implements HasBody
+/**
+ * Mettre à jour les coordonnées — `PUT /v1/contacts/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class UpdateContact extends Request implements HasBody
 {
     use HasJsonBody;
 
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::PUT;
 
+    /**
+     * @param list<array<string, mixed>>|null $emails
+     * @param list<array<string, mixed>>|null $phoneNumbers
+     * @param list<array<string, mixed>>|null $phones
+     * @param list<array<string, mixed>>|null $addresses
+     */
     public function __construct(
         private readonly string $id,
         private readonly ?string $content = null,
-        private readonly ?string $full_name = null,
+        private readonly ?string $fullName = null,
         private readonly ?array $emails = null,
-        private readonly ?array $phone_numbers = null,
+        private readonly ?array $phoneNumbers = null,
         private readonly ?array $phones = null,
         private readonly ?array $addresses = null,
-        private readonly ?bool $is_group = null,
+        private readonly ?bool $isGroup = null,
     ) {
     }
 
     public function resolveEndpoint(): string
     {
-        return '/v1/contacts/' . $this->id;
+        return '/v1/contacts/'.rawurlencode($this->id);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [];
-
-        if ($this->content !== null) {
-            $body['content'] = $this->content;
-        }
-
-        if ($this->full_name !== null) {
-            $body['full_name'] = $this->full_name;
-        }
-
-        if ($this->emails !== null) {
-            $body['emails'] = $this->emails;
-        }
-
-        if ($this->phone_numbers !== null) {
-            $body['phone_numbers'] = $this->phone_numbers;
-        }
-
-        if ($this->phones !== null) {
-            $body['phones'] = $this->phones;
-        }
-
-        if ($this->addresses !== null) {
-            $body['addresses'] = $this->addresses;
-        }
-
-        if ($this->is_group !== null) {
-            $body['is_group'] = $this->is_group;
-        }
-
-        return $body;
-    }
-
-    public function createDtoFromResponse(Response $response): ContactDto
-    {
-        return ContactDto::fromArray($response->json());
+        return Payload::body([
+            'content' => $this->content,
+            'full_name' => $this->fullName,
+            'emails' => $this->emails,
+            'phone_numbers' => $this->phoneNumbers,
+            'phones' => $this->phones,
+            'addresses' => $this->addresses,
+            'is_group' => $this->isGroup,
+        ]);
     }
 }

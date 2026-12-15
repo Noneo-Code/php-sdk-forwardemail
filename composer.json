@@ -1,6 +1,6 @@
 {
     "name": "noneo/sdk-forwardemail",
-    "description": "SDK pour l'accès à l'API de Forward Email",
+    "description": "SDK PHP pour l'API Forward Email : domaines, alias et e-mails sortants, plus messages, contacts et calendriers d'un alias.",
     "type": "library",
     "license": "MIT",
     "autoload": {
@@ -24,16 +24,44 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
-        "saloonphp/saloon": "^4",
-        "saloonphp/pagination-plugin": "^2"
-    },
-    "extra": {
-        "audit": {
-            "ignore": ["PKSA-xnj5-w74d-6wmz", "PKSA-rnpm-45mg-w6ht", "PKSA-5szq-gvrg-ttfq"]
-        }
+        "php": ">=8.3",
+        "ext-mbstring": "*",
+        "saloonphp/saloon": "^4"
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "noneo/sdk-generator": "^1.0@dev",
+        "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^11.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://gitlab.noneo.fr/noneo/php-packages/php-sdk-generator.git"
+        }
+    ],
+    "suggest": {
+        "phpunit/phpunit": "Nécessaire aux assertions de Noneo\\Sdk\\ForwardEmail\\Testing\\MockForwardEmail (^11)"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "generate": "sdk-generator",
+        "check": [
+            "@test",
+            "@stan",
+            "@cs"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Suite unitaire : ni réseau, ni clé d'API.",
+        "stan": "Analyse statique PHPStan, niveau max.",
+        "cs": "Contrôle du format (PHP-CS-Fixer, @Symfony), sans rien modifier.",
+        "generate": "Régénère requêtes, ressources et DTO depuis forward-email-api.json (noneo/sdk-generator, réglages dans generator/config.json).",
+        "check": "Tests, analyse statique et format : ce que vérifie la CI."
+    },
+    "config": {
+        "sort-packages": true
     }
 }

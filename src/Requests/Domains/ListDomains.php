@@ -4,22 +4,35 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Domains;
 
-use Noneo\Sdk\ForwardEmail\Dto\Domain\DomainDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListDomains extends Request implements Paginatable
+/**
+ * Liste des domaines — `GET /v1/domains`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListDomains extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
         private readonly ?string $q = null,
         private readonly ?string $domain = null,
         private readonly ?string $sort = null,
-        private readonly ?int $page = null,
-        private readonly ?int $limit = null,
+        private readonly ?string $page = null,
+        private readonly ?string $limit = null,
     ) {
     }
 
@@ -28,24 +41,17 @@ class ListDomains extends Request implements Paginatable
         return '/v1/domains';
     }
 
-    public function defaultQuery(): array
+    /**
+     * @return array<string, mixed>
+     */
+    protected function defaultQuery(): array
     {
-        $query = [
+        return Payload::query([
             'q' => $this->q,
             'domain' => $this->domain,
             'sort' => $this->sort,
             'page' => $this->page,
             'limit' => $this->limit,
-        ];
-
-        return array_filter($query, static fn ($value) => $value !== null);
-    }
-
-    /**
-     * @return DomainDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(fn (array $data) => DomainDto::fromArray($data), $response->json());
+        ]);
     }
 }

@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Aliases;
 
-use Noneo\Sdk\ForwardEmail\Dto\Alias\AliasDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListAliases extends Request implements Paginatable
+/**
+ * Liste des alias de domaine — `GET /v1/domains/{domain_id}/aliases`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListAliases extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -27,48 +40,21 @@ class ListAliases extends Request implements Paginatable
 
     public function resolveEndpoint(): string
     {
-        return '/v1/domains/' . $this->domainId . '/aliases';
-    }
-
-    protected function defaultQuery(): array
-    {
-        $query = [];
-
-        if ($this->q !== null) {
-            $query['q'] = $this->q;
-        }
-
-        if ($this->name !== null) {
-            $query['name'] = $this->name;
-        }
-
-        if ($this->recipient !== null) {
-            $query['recipient'] = $this->recipient;
-        }
-
-        if ($this->sort !== null) {
-            $query['sort'] = $this->sort;
-        }
-
-        if ($this->page !== null) {
-            $query['page'] = $this->page;
-        }
-
-        if ($this->limit !== null) {
-            $query['limit'] = $this->limit;
-        }
-
-        return $query;
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases';
     }
 
     /**
-     * @return AliasDto[]
+     * @return array<string, mixed>
      */
-    public function createDtoFromResponse(Response $response): array
+    protected function defaultQuery(): array
     {
-        return array_map(
-            fn (array $data) => AliasDto::fromArray($data),
-            $response->json(),
-        );
+        return Payload::query([
+            'q' => $this->q,
+            'name' => $this->name,
+            'recipient' => $this->recipient,
+            'sort' => $this->sort,
+            'page' => $this->page,
+            'limit' => $this->limit,
+        ]);
     }
 }

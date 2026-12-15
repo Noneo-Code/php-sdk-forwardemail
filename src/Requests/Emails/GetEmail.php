@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Emails;
 
-use Noneo\Sdk\ForwardEmail\Dto\Email\EmailDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class GetEmail extends Request
+/**
+ * Récupérer les e-mails SMTP sortants — `GET /v1/emails/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class GetEmail extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
-    public function __construct(
-        private readonly string $id,
-    ) {
+    public function __construct(private readonly string $id)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return '/v1/emails/' . $this->id;
-    }
-
-    public function createDtoFromResponse(Response $response): EmailDto
-    {
-        return EmailDto::fromArray($response->json());
+        return '/v1/emails/'.rawurlencode($this->id);
     }
 }

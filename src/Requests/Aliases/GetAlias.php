@@ -4,13 +4,26 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Aliases;
 
-use Noneo\Sdk\ForwardEmail\Dto\Alias\AliasDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class GetAlias extends Request
+/**
+ * Récupérer l'alias du domaine — `GET /v1/domains/{domain_id}/aliases/{alias_id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class GetAlias extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -21,11 +34,6 @@ class GetAlias extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/v1/domains/' . $this->domainId . '/aliases/' . $this->aliasId;
-    }
-
-    public function createDtoFromResponse(Response $response): AliasDto
-    {
-        return AliasDto::fromArray($response->json());
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId);
     }
 }

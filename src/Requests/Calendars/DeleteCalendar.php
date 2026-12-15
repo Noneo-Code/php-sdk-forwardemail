@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Calendars;
 
-use Noneo\Sdk\ForwardEmail\Dto\Calendar\CalendarDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class DeleteCalendar extends Request
+/**
+ * Supprimer le calendrier — `DELETE /v1/calendars/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class DeleteCalendar extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::DELETE;
 
-    public function __construct(
-        private readonly string $id,
-    ) {
+    public function __construct(private readonly string $id)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return '/v1/calendars/' . $this->id;
-    }
-
-    public function createDtoFromResponse(Response $response): CalendarDto
-    {
-        return CalendarDto::fromArray($response->json());
+        return '/v1/calendars/'.rawurlencode($this->id);
     }
 }

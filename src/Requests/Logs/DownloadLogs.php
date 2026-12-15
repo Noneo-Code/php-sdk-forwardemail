@@ -4,19 +4,35 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Logs;
 
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
-class DownloadLogs extends Request
+/**
+ * Télécharger les journaux — `GET /v1/logs/download`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class DownloadLogs extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
         private readonly ?string $domain = null,
         private readonly ?string $q = null,
-        private readonly ?string $bounce_category = null,
-        private readonly ?string $response_code = null,
-        private readonly ?bool $always_send_email = null,
+        private readonly ?string $bounceCategory = null,
+        private readonly ?int $responseCode = null,
+        private readonly ?string $alwaysSendEmail = null,
     ) {
     }
 
@@ -25,30 +41,17 @@ class DownloadLogs extends Request
         return '/v1/logs/download';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultQuery(): array
     {
-        $query = [];
-
-        if ($this->domain !== null) {
-            $query['domain'] = $this->domain;
-        }
-
-        if ($this->q !== null) {
-            $query['q'] = $this->q;
-        }
-
-        if ($this->bounce_category !== null) {
-            $query['bounce_category'] = $this->bounce_category;
-        }
-
-        if ($this->response_code !== null) {
-            $query['response_code'] = $this->response_code;
-        }
-
-        if ($this->always_send_email !== null) {
-            $query['always_send_email'] = $this->always_send_email;
-        }
-
-        return $query;
+        return Payload::query([
+            'domain' => $this->domain,
+            'q' => $this->q,
+            'bounce_category' => $this->bounceCategory,
+            'response_code' => $this->responseCode,
+            'always_send_email' => $this->alwaysSendEmail,
+        ]);
     }
 }

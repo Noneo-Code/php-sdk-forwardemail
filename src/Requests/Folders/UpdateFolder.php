@@ -4,16 +4,30 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Folders;
 
-use Noneo\Sdk\ForwardEmail\Dto\Folder\FolderDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class UpdateFolder extends Request implements HasBody
+/**
+ * Dossier de mise à jour — `PUT /v1/folders/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class UpdateFolder extends Request implements HasBody
 {
     use HasJsonBody;
+
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
 
     protected Method $method = Method::PUT;
 
@@ -25,18 +39,16 @@ class UpdateFolder extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/folders/%s', $this->id);
+        return '/v1/folders/'.rawurlencode($this->id);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        return [
+        return Payload::body([
             'path' => $this->path,
-        ];
-    }
-
-    public function createDtoFromResponse(Response $response): FolderDto
-    {
-        return FolderDto::fromArray($response->json());
+        ]);
     }
 }

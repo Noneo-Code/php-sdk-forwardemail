@@ -7,8 +7,23 @@ namespace Noneo\Sdk\ForwardEmail\Requests\Aliases;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
-class DeleteAlias extends Request
+/**
+ * Supprimer l'alias de domaine — `DELETE /v1/domains/{domain_id}/aliases/{alias_id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class DeleteAlias extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::DELETE;
 
     public function __construct(
@@ -19,6 +34,6 @@ class DeleteAlias extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/v1/domains/' . $this->domainId . '/aliases/' . $this->aliasId;
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId);
     }
 }

@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Folders;
 
-use Noneo\Sdk\ForwardEmail\Dto\Folder\FolderDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListFolders extends Request implements Paginatable
+/**
+ * Liste des dossiers — `GET /v1/folders`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListFolders extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -26,22 +39,15 @@ class ListFolders extends Request implements Paginatable
         return '/v1/folders';
     }
 
-    public function defaultQuery(): array
+    /**
+     * @return array<string, mixed>
+     */
+    protected function defaultQuery(): array
     {
-        $query = [
+        return Payload::query([
             'page' => $this->page,
             'limit' => $this->limit,
             'subscribed' => $this->subscribed,
-        ];
-
-        return array_filter($query, static fn ($value) => $value !== null);
-    }
-
-    /**
-     * @return FolderDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(fn (array $data) => FolderDto::fromArray($data), $response->json());
+        ]);
     }
 }

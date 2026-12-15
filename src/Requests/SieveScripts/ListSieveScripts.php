@@ -4,13 +4,26 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\SieveScripts;
 
-use Noneo\Sdk\ForwardEmail\Dto\SieveScript\SieveScriptDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class ListSieveScripts extends Request
+/**
+ * Liste des scripts de tamisage — `GET /v1/domains/{domain_id}/aliases/{alias_id}/sieve`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListSieveScripts extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -21,14 +34,6 @@ class ListSieveScripts extends Request
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/domains/%s/aliases/%s/sieve', $this->domainId, $this->aliasId);
-    }
-
-    /**
-     * @return SieveScriptDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(fn (array $data) => SieveScriptDto::fromArray($data), $response->json());
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId).'/sieve';
     }
 }

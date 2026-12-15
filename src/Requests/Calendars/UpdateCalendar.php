@@ -4,16 +4,30 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Calendars;
 
-use Noneo\Sdk\ForwardEmail\Dto\Calendar\CalendarDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class UpdateCalendar extends Request implements HasBody
+/**
+ * Mettre à jour le calendrier — `PUT /v1/calendars/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class UpdateCalendar extends Request implements HasBody
 {
     use HasJsonBody;
+
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
 
     protected Method $method = Method::PUT;
 
@@ -29,38 +43,20 @@ class UpdateCalendar extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/v1/calendars/' . $this->id;
+        return '/v1/calendars/'.rawurlencode($this->id);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [];
-
-        if ($this->name !== null) {
-            $body['name'] = $this->name;
-        }
-
-        if ($this->description !== null) {
-            $body['description'] = $this->description;
-        }
-
-        if ($this->color !== null) {
-            $body['color'] = $this->color;
-        }
-
-        if ($this->timezone !== null) {
-            $body['timezone'] = $this->timezone;
-        }
-
-        if ($this->order !== null) {
-            $body['order'] = $this->order;
-        }
-
-        return $body;
-    }
-
-    public function createDtoFromResponse(Response $response): CalendarDto
-    {
-        return CalendarDto::fromArray($response->json());
+        return Payload::body([
+            'name' => $this->name,
+            'description' => $this->description,
+            'color' => $this->color,
+            'timezone' => $this->timezone,
+            'order' => $this->order,
+        ]);
     }
 }

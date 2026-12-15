@@ -4,22 +4,36 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Calendars;
 
-use Noneo\Sdk\ForwardEmail\Dto\Calendar\CalendarDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class CreateCalendar extends Request implements HasBody
+/**
+ * Créer un calendrier — `POST /v1/calendars`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class CreateCalendar extends Request implements HasBody
 {
     use HasJsonBody;
+
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
 
     protected Method $method = Method::POST;
 
     public function __construct(
         private readonly string $name,
-        private readonly ?string $calendar_id = null,
+        private readonly ?string $calendarId = null,
         private readonly ?string $description = null,
         private readonly ?string $color = null,
         private readonly ?string $timezone = null,
@@ -32,37 +46,18 @@ class CreateCalendar extends Request implements HasBody
         return '/v1/calendars';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [
+        return Payload::body([
             'name' => $this->name,
-        ];
-
-        if ($this->calendar_id !== null) {
-            $body['calendar_id'] = $this->calendar_id;
-        }
-
-        if ($this->description !== null) {
-            $body['description'] = $this->description;
-        }
-
-        if ($this->color !== null) {
-            $body['color'] = $this->color;
-        }
-
-        if ($this->timezone !== null) {
-            $body['timezone'] = $this->timezone;
-        }
-
-        if ($this->order !== null) {
-            $body['order'] = $this->order;
-        }
-
-        return $body;
-    }
-
-    public function createDtoFromResponse(Response $response): CalendarDto
-    {
-        return CalendarDto::fromArray($response->json());
+            'calendar_id' => $this->calendarId,
+            'description' => $this->description,
+            'color' => $this->color,
+            'timezone' => $this->timezone,
+            'order' => $this->order,
+        ]);
     }
 }

@@ -4,13 +4,26 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\SieveScripts;
 
-use Noneo\Sdk\ForwardEmail\Dto\SieveScript\SieveScriptDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class ActivateSieveScript extends Request
+/**
+ * Activer le script Sieve — `POST /v1/domains/{domain_id}/aliases/{alias_id}/sieve/{script_id}/activate`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ActivateSieveScript extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::POST;
 
     public function __construct(
@@ -22,11 +35,6 @@ class ActivateSieveScript extends Request
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/domains/%s/aliases/%s/sieve/%s/activate', $this->domainId, $this->aliasId, $this->scriptId);
-    }
-
-    public function createDtoFromResponse(Response $response): SieveScriptDto
-    {
-        return SieveScriptDto::fromArray($response->json());
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId).'/sieve/'.rawurlencode($this->scriptId).'/activate';
     }
 }

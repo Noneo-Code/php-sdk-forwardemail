@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Domains;
 
-use Noneo\Sdk\ForwardEmail\Dto\Domain\DomainDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class GetDomain extends Request
+/**
+ * Récupérer le domaine — `GET /v1/domains/{domain_id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class GetDomain extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
-    public function __construct(
-        private readonly string $domainId,
-    ) {
+    public function __construct(private readonly string $domainId)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/domains/%s', $this->domainId);
-    }
-
-    public function createDtoFromResponse(Response $response): DomainDto
-    {
-        return DomainDto::fromArray($response->json());
+        return '/v1/domains/'.rawurlencode($this->domainId);
     }
 }

@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Folders;
 
-use Noneo\Sdk\ForwardEmail\Dto\Folder\FolderDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class DeleteFolder extends Request
+/**
+ * Supprimer le dossier — `DELETE /v1/folders/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class DeleteFolder extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::DELETE;
 
-    public function __construct(
-        private readonly string $id,
-    ) {
+    public function __construct(private readonly string $id)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/folders/%s', $this->id);
-    }
-
-    public function createDtoFromResponse(Response $response): FolderDto
-    {
-        return FolderDto::fromArray($response->json());
+        return '/v1/folders/'.rawurlencode($this->id);
     }
 }

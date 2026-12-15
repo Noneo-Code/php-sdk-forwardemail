@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Messages;
 
-use Noneo\Sdk\ForwardEmail\Dto\Message\MessageDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class DeleteMessage extends Request
+/**
+ * Supprimer le message — `DELETE /v1/messages/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class DeleteMessage extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::DELETE;
 
-    public function __construct(
-        private readonly string $id,
-    ) {
+    public function __construct(private readonly string $id)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/messages/%s', $this->id);
-    }
-
-    public function createDtoFromResponse(Response $response): MessageDto
-    {
-        return MessageDto::fromArray($response->json());
+        return '/v1/messages/'.rawurlencode($this->id);
     }
 }

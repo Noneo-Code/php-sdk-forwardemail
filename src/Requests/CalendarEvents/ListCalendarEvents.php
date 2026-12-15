@@ -4,21 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\CalendarEvents;
 
-use Noneo\Sdk\ForwardEmail\Dto\Calendar\CalendarEventDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListCalendarEvents extends Request implements Paginatable
+/**
+ * Liste des événements du calendrier — `GET /v1/calendar-events`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListCalendarEvents extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
-        private readonly ?string $calendar_id = null,
-        private readonly ?string $start_date = null,
-        private readonly ?string $end_date = null,
-        private readonly ?bool $include_deleted = null,
+        private readonly ?string $calendarId = null,
+        private readonly \DateTimeInterface|string|null $startDate = null,
+        private readonly \DateTimeInterface|string|null $endDate = null,
+        private readonly ?bool $includeDeleted = null,
         private readonly ?int $page = null,
         private readonly ?int $limit = null,
     ) {
@@ -29,45 +42,18 @@ class ListCalendarEvents extends Request implements Paginatable
         return '/v1/calendar-events';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultQuery(): array
     {
-        $query = [];
-
-        if ($this->calendar_id !== null) {
-            $query['calendar_id'] = $this->calendar_id;
-        }
-
-        if ($this->start_date !== null) {
-            $query['start_date'] = $this->start_date;
-        }
-
-        if ($this->end_date !== null) {
-            $query['end_date'] = $this->end_date;
-        }
-
-        if ($this->include_deleted !== null) {
-            $query['include_deleted'] = $this->include_deleted;
-        }
-
-        if ($this->page !== null) {
-            $query['page'] = $this->page;
-        }
-
-        if ($this->limit !== null) {
-            $query['limit'] = $this->limit;
-        }
-
-        return $query;
-    }
-
-    /**
-     * @return CalendarEventDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(
-            fn (array $data) => CalendarEventDto::fromArray($data),
-            $response->json(),
-        );
+        return Payload::query([
+            'calendar_id' => $this->calendarId,
+            'start_date' => $this->startDate,
+            'end_date' => $this->endDate,
+            'include_deleted' => $this->includeDeleted,
+            'page' => $this->page,
+            'limit' => $this->limit,
+        ]);
     }
 }

@@ -4,14 +4,30 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Invites;
 
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
-class CreateInvite extends Request implements HasBody
+/**
+ * Créer une invitation de domaine — `POST /v1/domains/{domain_id}/invites`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class CreateInvite extends Request implements HasBody
 {
     use HasJsonBody;
+
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
 
     protected Method $method = Method::POST;
 
@@ -24,19 +40,17 @@ class CreateInvite extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/v1/domains/' . $this->domainId . '/invites';
+        return '/v1/domains/'.rawurlencode($this->domainId).'/invites';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [
+        return Payload::body([
             'email' => $this->email,
-        ];
-
-        if ($this->group !== null) {
-            $body['group'] = $this->group;
-        }
-
-        return $body;
+            'group' => $this->group,
+        ]);
     }
 }

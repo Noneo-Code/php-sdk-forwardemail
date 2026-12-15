@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Contacts;
 
-use Noneo\Sdk\ForwardEmail\Dto\Contact\ContactDto;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 
-class GetContact extends Request
+/**
+ * Récupérer les contacts — `GET /v1/contacts/{id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class GetContact extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::GET;
 
-    public function __construct(
-        private readonly string $id,
-    ) {
+    public function __construct(private readonly string $id)
+    {
     }
 
     public function resolveEndpoint(): string
     {
-        return '/v1/contacts/' . $this->id;
-    }
-
-    public function createDtoFromResponse(Response $response): ContactDto
-    {
-        return ContactDto::fromArray($response->json());
+        return '/v1/contacts/'.rawurlencode($this->id);
     }
 }

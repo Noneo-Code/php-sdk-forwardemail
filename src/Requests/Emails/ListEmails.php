@@ -4,23 +4,40 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Emails;
 
-use Noneo\Sdk\ForwardEmail\Dto\Email\EmailDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListEmails extends Request implements Paginatable
+/**
+ * Liste des e-mails SMTP sortants — `GET /v1/emails`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListEmails extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
         private readonly ?string $q = null,
         private readonly ?string $domain = null,
-        private readonly ?bool $is_scheduled = null,
+        private readonly ?bool $isScheduled = null,
+        private readonly ?string $status = null,
+        private readonly ?string $responseCodes = null,
+        private readonly ?string $startDate = null,
+        private readonly ?string $endDate = null,
         private readonly ?string $sort = null,
-        private readonly ?int $page = null,
-        private readonly ?int $limit = null,
+        private readonly ?string $page = null,
+        private readonly ?string $limit = null,
     ) {
     }
 
@@ -29,45 +46,22 @@ class ListEmails extends Request implements Paginatable
         return '/v1/emails';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultQuery(): array
     {
-        $query = [];
-
-        if ($this->q !== null) {
-            $query['q'] = $this->q;
-        }
-
-        if ($this->domain !== null) {
-            $query['domain'] = $this->domain;
-        }
-
-        if ($this->is_scheduled !== null) {
-            $query['is_scheduled'] = $this->is_scheduled;
-        }
-
-        if ($this->sort !== null) {
-            $query['sort'] = $this->sort;
-        }
-
-        if ($this->page !== null) {
-            $query['page'] = $this->page;
-        }
-
-        if ($this->limit !== null) {
-            $query['limit'] = $this->limit;
-        }
-
-        return $query;
-    }
-
-    /**
-     * @return EmailDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(
-            fn (array $data) => EmailDto::fromArray($data),
-            $response->json(),
-        );
+        return Payload::query([
+            'q' => $this->q,
+            'domain' => $this->domain,
+            'is_scheduled' => $this->isScheduled,
+            'status' => $this->status,
+            'response_codes' => $this->responseCodes,
+            'start_date' => $this->startDate,
+            'end_date' => $this->endDate,
+            'sort' => $this->sort,
+            'page' => $this->page,
+            'limit' => $this->limit,
+        ]);
     }
 }

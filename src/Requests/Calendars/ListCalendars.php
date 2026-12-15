@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Calendars;
 
-use Noneo\Sdk\ForwardEmail\Dto\Calendar\CalendarDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListCalendars extends Request implements Paginatable
+/**
+ * Liste des calendriers — `GET /v1/calendars`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListCalendars extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -25,29 +38,14 @@ class ListCalendars extends Request implements Paginatable
         return '/v1/calendars';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultQuery(): array
     {
-        $query = [];
-
-        if ($this->page !== null) {
-            $query['page'] = $this->page;
-        }
-
-        if ($this->limit !== null) {
-            $query['limit'] = $this->limit;
-        }
-
-        return $query;
-    }
-
-    /**
-     * @return CalendarDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(
-            fn (array $data) => CalendarDto::fromArray($data),
-            $response->json(),
-        );
+        return Payload::query([
+            'page' => $this->page,
+            'limit' => $this->limit,
+        ]);
     }
 }

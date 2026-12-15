@@ -4,16 +4,30 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\SieveScripts;
 
-use Noneo\Sdk\ForwardEmail\Dto\SieveScript\SieveScriptDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class UpdateSieveScript extends Request implements HasBody
+/**
+ * Mise à jour du script Sieve — `PUT /v1/domains/{domain_id}/aliases/{alias_id}/sieve/{script_id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class UpdateSieveScript extends Request implements HasBody
 {
     use HasJsonBody;
+
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
 
     protected Method $method = Method::PUT;
 
@@ -29,22 +43,18 @@ class UpdateSieveScript extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/v1/domains/%s/aliases/%s/sieve/%s', $this->domainId, $this->aliasId, $this->scriptId);
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId).'/sieve/'.rawurlencode($this->scriptId);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [
+        return Payload::body([
             'content' => $this->content,
             'description' => $this->description,
             'activate' => $this->activate,
-        ];
-
-        return array_filter($body, static fn ($value) => $value !== null);
-    }
-
-    public function createDtoFromResponse(Response $response): SieveScriptDto
-    {
-        return SieveScriptDto::fromArray($response->json());
+        ]);
     }
 }

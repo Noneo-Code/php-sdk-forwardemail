@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Contacts;
 
-use Noneo\Sdk\ForwardEmail\Dto\Contact\ContactDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
-use Saloon\PaginationPlugin\Contracts\Paginatable;
 
-class ListContacts extends Request implements Paginatable
+/**
+ * Liste de contacts — `GET /v1/contacts`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class ListContacts extends Request
 {
+    /**
+     * Authentifications acceptées, d'après la spec : `AliasAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['AliasAuth'];
+
     protected Method $method = Method::GET;
 
     public function __construct(
@@ -25,29 +38,14 @@ class ListContacts extends Request implements Paginatable
         return '/v1/contacts';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultQuery(): array
     {
-        $query = [];
-
-        if ($this->page !== null) {
-            $query['page'] = $this->page;
-        }
-
-        if ($this->limit !== null) {
-            $query['limit'] = $this->limit;
-        }
-
-        return $query;
-    }
-
-    /**
-     * @return ContactDto[]
-     */
-    public function createDtoFromResponse(Response $response): array
-    {
-        return array_map(
-            fn (array $data) => ContactDto::fromArray($data),
-            $response->json(),
-        );
+        return Payload::query([
+            'page' => $this->page,
+            'limit' => $this->limit,
+        ]);
     }
 }

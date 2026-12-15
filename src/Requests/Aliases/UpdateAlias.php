@@ -4,89 +4,96 @@ declare(strict_types=1);
 
 namespace Noneo\Sdk\ForwardEmail\Requests\Aliases;
 
-use Noneo\Sdk\ForwardEmail\Dto\Alias\AliasDto;
+use Noneo\Sdk\ForwardEmail\Support\Payload;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
-class UpdateAlias extends Request implements HasBody
+/**
+ * Mettre à jour l'alias du domaine — `PUT /v1/domains/{domain_id}/aliases/{alias_id}`.
+ *
+ * Fichier généré par `composer generate` : toute modification manuelle sera écrasée.
+ *
+ * @internal
+ */
+final class UpdateAlias extends Request implements HasBody
 {
     use HasJsonBody;
 
+    /**
+     * Authentifications acceptées, d'après la spec : `ApiKeyAuth`.
+     * Une liste vide : aucune n'est exigée.
+     *
+     * @var list<string>
+     */
+    public const array SECURITY = ['ApiKeyAuth'];
+
     protected Method $method = Method::PUT;
 
+    /**
+     * @param string|list<string>|null $recipients
+     * @param string|list<string>|null $labels
+     */
     public function __construct(
         private readonly string $domainId,
         private readonly string $aliasId,
         private readonly ?string $name = null,
-        private readonly ?array $recipients = null,
+        private readonly string|array|null $recipients = null,
         private readonly ?string $description = null,
-        private readonly ?array $labels = null,
-        private readonly ?bool $has_recipient_verification = null,
-        private readonly ?bool $is_enabled = null,
-        private readonly ?int $error_code_if_disabled = null,
-        private readonly ?bool $has_imap = null,
-        private readonly ?bool $has_pgp = null,
-        private readonly ?string $public_key = null,
+        private readonly string|array|null $labels = null,
+        private readonly ?bool $hasRecipientVerification = null,
+        private readonly ?bool $isEnabled = null,
+        private readonly ?float $errorCodeIfDisabled = null,
+        private readonly ?bool $hasImap = null,
+        private readonly ?bool $hasPgp = null,
+        private readonly ?string $publicKey = null,
+        private readonly ?bool $hasSmime = null,
+        private readonly ?string $smimeCertificate = null,
+        private readonly ?bool $hasWkdDisabled = null,
+        private readonly ?string $maxQuota = null,
+        private readonly ?bool $vacationResponderIsEnabled = null,
+        private readonly ?string $vacationResponderStartDate = null,
+        private readonly ?string $vacationResponderEndDate = null,
+        private readonly ?string $vacationResponderSubject = null,
+        private readonly ?string $vacationResponderMessage = null,
+        private readonly ?int $retention = null,
+        private readonly ?int $smtpLimit = null,
     ) {
     }
 
     public function resolveEndpoint(): string
     {
-        return '/v1/domains/' . $this->domainId . '/aliases/' . $this->aliasId;
+        return '/v1/domains/'.rawurlencode($this->domainId).'/aliases/'.rawurlencode($this->aliasId);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function defaultBody(): array
     {
-        $body = [];
-
-        if ($this->name !== null) {
-            $body['name'] = $this->name;
-        }
-
-        if ($this->recipients !== null) {
-            $body['recipients'] = $this->recipients;
-        }
-
-        if ($this->description !== null) {
-            $body['description'] = $this->description;
-        }
-
-        if ($this->labels !== null) {
-            $body['labels'] = $this->labels;
-        }
-
-        if ($this->has_recipient_verification !== null) {
-            $body['has_recipient_verification'] = $this->has_recipient_verification;
-        }
-
-        if ($this->is_enabled !== null) {
-            $body['is_enabled'] = $this->is_enabled;
-        }
-
-        if ($this->error_code_if_disabled !== null) {
-            $body['error_code_if_disabled'] = $this->error_code_if_disabled;
-        }
-
-        if ($this->has_imap !== null) {
-            $body['has_imap'] = $this->has_imap;
-        }
-
-        if ($this->has_pgp !== null) {
-            $body['has_pgp'] = $this->has_pgp;
-        }
-
-        if ($this->public_key !== null) {
-            $body['public_key'] = $this->public_key;
-        }
-
-        return $body;
-    }
-
-    public function createDtoFromResponse(Response $response): AliasDto
-    {
-        return AliasDto::fromArray($response->json());
+        return Payload::body([
+            'name' => $this->name,
+            'recipients' => $this->recipients,
+            'description' => $this->description,
+            'labels' => $this->labels,
+            'has_recipient_verification' => $this->hasRecipientVerification,
+            'is_enabled' => $this->isEnabled,
+            'error_code_if_disabled' => $this->errorCodeIfDisabled,
+            'has_imap' => $this->hasImap,
+            'has_pgp' => $this->hasPgp,
+            'public_key' => $this->publicKey,
+            'has_smime' => $this->hasSmime,
+            'smime_certificate' => $this->smimeCertificate,
+            'has_wkd_disabled' => $this->hasWkdDisabled,
+            'max_quota' => $this->maxQuota,
+            'vacation_responder_is_enabled' => $this->vacationResponderIsEnabled,
+            'vacation_responder_start_date' => $this->vacationResponderStartDate,
+            'vacation_responder_end_date' => $this->vacationResponderEndDate,
+            'vacation_responder_subject' => $this->vacationResponderSubject,
+            'vacation_responder_message' => $this->vacationResponderMessage,
+            'retention' => $this->retention,
+            'smtp_limit' => $this->smtpLimit,
+        ]);
     }
 }
