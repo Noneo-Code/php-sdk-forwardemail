@@ -193,7 +193,7 @@ exception au lieu de rendre une réponse à inspecter.
 Les DTO ont perdu leurs sous-espaces de noms : `Dto\Domain\DomainDto` devient
 `Dto\DomainDto`, `Dto\Message\MessageDto` devient `Dto\MessageDto`, etc.
 
-### Les appels de `MonServiceAlias` (mon-application)
+### Les appels d'alias les plus courants
 
 | Appel 1.x                                                                 | Équivalent 2.0                                                    |
 |---------------------------------------------------------------------------|-------------------------------------------------------------------|
@@ -201,7 +201,7 @@ Les DTO ont perdu leurs sous-espaces de noms : `Dto\Domain\DomainDto` devient
 | `aliases()->updateAlias(domainId:, aliasId:, recipients:)` puis `$response->failed()` | même appel ; il rend l'`AliasDto` ou lève                          |
 | `aliases()->deleteAlias(domainId:, aliasId:)` puis `$response->status() === 404` | même appel dans un `try` ; `catch (NotFoundException)` pour « déjà absent » |
 | `aliases()->listAliases(domainId:, name:)` puis `array_map(AliasDto::fromArray(...), $response->json())` | même appel ; il rend `list<AliasDto>`                             |
-| `ForwardEmailException::fromResponse($response, …)` lit `$response->status()` et `$response->json('message')` | lire `$exception->status()` et `$exception->getMessage()` de l'exception du SDK |
+| lire `$response->status()` et `$response->json('message')` | lire `$exception->status()` et `$exception->getMessage()` de l'exception du SDK |
 | tests : `new MockClient([MockResponse::make(…)])` et `$forwardEmail->withMockClient()` | `MockForwardEmail::create([…])`, puis `$mock->forwardEmail()`     |
 | tests : `$mockClient->assertSentCount(3)`                                 | `self::assertCount(3, $mock->requests())`                         |
 
@@ -212,7 +212,7 @@ use Noneo\Sdk\ForwardEmail\ForwardEmail;
 
 $forwardEmail = new ForwardEmail($apiKey); // inchangé
 
-// creerAlias()
+// Créer un alias
 try {
     $alias = $forwardEmail->aliases()->createAlias(
         domainId: $domain,
@@ -225,20 +225,20 @@ try {
     $exception->getMessage(); // était $response->json('message')
 }
 
-// mettreAJourAlias()
+// Modifier ses destinataires
 $forwardEmail->aliases()->updateAlias(
     domainId: $domain,
     aliasId: $aliasId,
     recipients: [$destinataire],
 );
 
-// supprimerAlias() : un 404 veut dire « déjà absent »
+// Le supprimer : un 404 veut dire « déjà absent »
 try {
     $forwardEmail->aliases()->deleteAlias(domainId: $domain, aliasId: $aliasId);
 } catch (NotFoundException) {
 }
 
-// retrouverAlias() : name filtre par expression régulière, d'où le test exact
+// Le retrouver : name filtre par expression régulière, d'où le test exact
 $found = null;
 
 foreach ($forwardEmail->aliases()->listAliases(domainId: $domain, name: 'dupont') as $alias) {
@@ -249,8 +249,8 @@ foreach ($forwardEmail->aliases()->listAliases(domainId: $domain, name: 'dupont'
 }
 ```
 
-L'exception du SDK porte le même nom court que celle de mon-application
-(`ForwardEmailException`) : importez-la sous un alias
+Si votre application a déjà sa propre `ForwardEmailException`, importez celle
+du SDK sous un alias
 (`use Noneo\Sdk\ForwardEmail\Exception\ForwardEmailException as ErreurSdk;`).
 
 ## Ce que rendent les méthodes
