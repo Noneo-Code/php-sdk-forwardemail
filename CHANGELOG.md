@@ -9,7 +9,9 @@ Chaque version publiée porte un tag Git `vX.Y.Z` correspondant à sa section.
 
 ## [Non publié]
 
-Version majeure (2.0.0) : le SDK est réécrit, généré depuis la spec OpenAPI
+## [2.0.0] - 2026-12-17
+
+Version majeure : le SDK est réécrit, généré depuis la spec OpenAPI
 de Forward Email. Le README contient un guide de migration depuis la 1.x.
 
 ### Ajouté
